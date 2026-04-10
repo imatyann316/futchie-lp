@@ -1,0 +1,510 @@
+@charset "UTF-8";
+
+/* =========================================================
+   Base & Reset
+========================================================= */
+:root {
+    --color-bg: #121212;
+    --color-bg-light: #242424;
+    --color-text: #f0f0f0;
+    --color-red: #e60012;
+    --color-red-dark: #b3000b;
+    --color-yellow: #ffcc00;
+    --color-yellow-dark: #f0b800;
+    --color-black: #000000;
+    
+    --font-base: 'Noto Sans JP', sans-serif;
+    --font-heading: 'M PLUS 1p', sans-serif;
+    --font-pop: 'Yusei Magic', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-base);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: bottom;
+}
+
+/* =========================================================
+   Utility
+========================================================= */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.text-red { color: var(--color-red); }
+.text-yellow { color: var(--color-yellow); }
+.highlight-text {
+    background: linear-gradient(transparent 60%, var(--color-red) 60%);
+    font-weight: 900;
+}
+.highlight-yellow {
+    color: var(--color-yellow);
+    text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 4px 4px 0 var(--color-red);
+}
+
+/* =========================================================
+   Header
+========================================================= */
+.header {
+    background-color: var(--color-red);
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+.header .badge {
+    background-color: var(--color-yellow);
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+/* =========================================================
+   Hero Section (ファーストビュー - ゴジラ感＆集中線)
+========================================================= */
+.hero {
+    position: relative;
+    padding: 50px 20px 80px;
+    text-align: center;
+    overflow: hidden;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 集中線背景 */
+.hero-bg {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        var(--color-bg) 0% 5%, var(--color-red-dark) 5% 10%,
+        var(--color-bg) 10% 15%, var(--color-red-dark) 15% 20%,
+        var(--color-bg) 20% 25%, var(--color-red-dark) 25% 30%,
+        var(--color-bg) 30% 35%, var(--color-red-dark) 35% 40%,
+        var(--color-bg) 40% 45%, var(--color-red-dark) 45% 50%,
+        var(--color-bg) 50% 55%, var(--color-red-dark) 55% 60%,
+        var(--color-bg) 60% 65%, var(--color-red-dark) 65% 70%,
+        var(--color-bg) 70% 75%, var(--color-red-dark) 75% 80%,
+        var(--color-bg) 80% 85%, var(--color-red-dark) 85% 90%,
+        var(--color-bg) 90% 95%, var(--color-red-dark) 95% 100%
+    );
+    animation: rotateBg 60s linear infinite;
+    z-index: 1;
+    opacity: 0.4;
+}
+
+@keyframes rotateBg {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.hero-lead {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+.hero-titles {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.hero-subcopy {
+    font-size: 1.2rem;
+    background: var(--color-red);
+    display: inline-block;
+    padding: 5px 15px;
+    transform: skew(-10deg);
+    font-weight: bold;
+    margin-bottom: 10px;
+    border: 2px solid #fff;
+    box-shadow: 3px 3px 0 #000;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+}
+
+/* オノマトペ */
+.hero-monster-text {
+    position: absolute;
+    top: 50%;
+    right: -30px;
+    font-family: var(--font-pop);
+    font-size: 2.5rem;
+    color: var(--color-yellow);
+    transform: rotate(15deg);
+    text-shadow: 2px 2px 0 #000, dimgray 4px 4px 0;
+    animation: shake 2s infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(15deg) translateX(0); }
+    25% { transform: rotate(12deg) translateX(-5px); }
+    75% { transform: rotate(18deg) translateX(5px); }
+}
+
+.hero-image-wrapper {
+    position: relative;
+    margin: 30px auto;
+    width: 280px;
+    height: 280px;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 8px solid var(--color-red);
+    box-shadow: 0 0 30px rgba(255,0,0,0.5), inset 0 0 20px rgba(0,0,0,0.5);
+    background-color: #333;
+}
+
+.hero-badge {
+    position: absolute;
+    bottom: -10px;
+    left: -20px;
+    background-color: var(--color-yellow);
+    color: #000;
+    font-weight: 900;
+    padding: 15px;
+    border-radius: 50%;
+    border: 4px solid #000;
+    transform: rotate(-15deg);
+    box-shadow: 4px 4px 0 #000;
+    line-height: 1.2;
+}
+
+.hero-badge span {
+    font-size: 1.5rem;
+    color: var(--color-red);
+}
+
+/* CTA Buttons */
+.cta-area {
+    margin-top: 40px;
+}
+.cta-price {
+    font-size: 1.5rem;
+    font-family: var(--font-heading);
+    color: var(--color-yellow);
+    margin-bottom: 10px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px #000;
+}
+.cta-btn {
+    display: inline-block;
+    background: linear-gradient(180deg, var(--color-yellow) 0%, var(--color-yellow-dark) 100%);
+    color: #000;
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 900;
+    padding: 15px 40px;
+    border-radius: 50px;
+    border: 4px solid #000;
+    box-shadow: 0 8px 0 #000, 0 15px 20px rgba(0,0,0,0.5);
+    transition: all 0.2s;
+    text-align: center;
+    line-height: 1.2;
+}
+.cta-btn small {
+    font-size: 1rem;
+    display: block;
+}
+.cta-btn:active {
+    transform: translateY(8px);
+    box-shadow: 0 0 0 #000;
+}
+
+.pulse {
+    animation: pulseBtn 2s infinite;
+}
+@keyframes pulseBtn {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* =========================================================
+   Sections General
+========================================================= */
+.section {
+    padding: 80px 0;
+}
+.sec-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 40px;
+    line-height: 1.4;
+}
+
+/* =========================================================
+   Agitation Section (問題提起)
+========================================================= */
+.sec-agitation {
+    background-color: var(--color-bg-light);
+    border-top: 8px dashed var(--color-red);
+    border-bottom: 8px dashed var(--color-red);
+}
+.agitation-list {
+    list-style: none;
+    background-color: #000;
+    padding: 30px;
+    border-radius: 10px;
+    border: 2px solid var(--color-red);
+    margin-bottom: 30px;
+}
+.agitation-list li {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+.agitation-list li:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+.agitation-list .cross {
+    color: var(--color-red);
+    font-weight: 900;
+    margin-right: 10px;
+    font-size: 1.5rem;
+}
+.agitation-text {
+    font-size: 1.1rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* =========================================================
+   Solution Section (解決策)
+========================================================= */
+.sec-solution {
+    background: radial-gradient(circle at center, #3a0000 0%, var(--color-bg) 100%);
+    text-align: center;
+}
+.type-box {
+    background-color: var(--color-red);
+    color: #fff;
+    display: inline-block;
+    padding: 15px 30px;
+    transform: skew(-5deg);
+    border: 2px solid #fff;
+    box-shadow: 5px 5px 0 var(--color-yellow);
+}
+.solution-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    line-height: 1.8;
+}
+
+/* ゴジラの爪痕エフェクト風 */
+.godzilla-scratch {
+    width: 60px;
+    height: 100px;
+    margin: 30px auto;
+    background: 
+        linear-gradient(135deg, transparent 40%, var(--color-red) 45%, var(--color-red) 55%, transparent 60%) left top / 30px 100% no-repeat,
+        linear-gradient(135deg, transparent 40%, var(--color-red) 45%, var(--color-red) 55%, transparent 60%) center top / 30px 100% no-repeat,
+        linear-gradient(135deg, transparent 40%, var(--color-red) 45%, var(--color-red) 55%, transparent 60%) right top / 30px 100% no-repeat;
+    opacity: 0.8;
+}
+
+/* =========================================================
+   Benefit Section (ベネフィット)
+========================================================= */
+.sec-benefit {
+    background-color: var(--color-bg-light);
+}
+.line-title {
+    border-bottom: 4px solid var(--color-yellow);
+    padding-bottom: 10px;
+    display: inline-block;
+    margin: 0 auto 40px;
+}
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+.benefit-card {
+    background-color: var(--color-bg);
+    border: 3px solid var(--color-yellow);
+    border-radius: 10px;
+    padding: 30px 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    transition: transform 0.3s;
+}
+.benefit-card:hover {
+    transform: translateY(-5px);
+}
+.ben-num {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--color-red);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 900;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+.benefit-card p {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+/* =========================================================
+   Profile Section (プロフィール)
+========================================================= */
+.sec-profile {
+    background-color: var(--color-bg);
+    text-align: center;
+}
+.profile-box {
+    background-color: var(--color-bg-light);
+    border: 3px solid var(--color-red);
+    padding: 40px 20px;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 5px 5px 0 var(--color-red);
+}
+.prof-img-wrap {
+    margin-bottom: 20px;
+}
+.prof-img-wrap img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--color-yellow);
+    background-color: #000;
+}
+.prof-name {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--color-yellow);
+    margin-top: 15px;
+    text-shadow: 2px 2px 0 #000;
+}
+.prof-name span {
+    font-size: 1.2rem;
+    color: #fff;
+}
+.prof-detail p {
+    text-align: left;
+    margin-bottom: 15px;
+}
+.prof-likes {
+    background-color: #000;
+    padding: 15px;
+    border-left: 5px solid var(--color-yellow);
+    text-align: left;
+    margin-top: 20px;
+}
+
+/* =========================================================
+   Information Section
+========================================================= */
+.sec-info {
+    background-color: var(--color-bg-light);
+    text-align: center;
+}
+.info-table {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    border-collapse: collapse;
+}
+.info-table th, .info-table td {
+    padding: 20px;
+    border: 1px solid #444;
+}
+.info-table th {
+    background-color: var(--color-red);
+    color: #fff;
+    width: 30%;
+    font-family: var(--font-heading);
+}
+.info-table td {
+    background-color: #000;
+    text-align: left;
+}
+
+.bottom-cta {
+    margin-top: 60px;
+}
+
+/* =========================================================
+   Footer
+========================================================= */
+.footer {
+    background-color: #000;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* =========================================================
+   Responsive
+========================================================= */
+@media (max-width: 768px) {
+    .hero-title { font-size: 2.5rem; }
+    .hero-monster-text { font-size: 1.8rem; right: 0; }
+    .cta-btn { font-size: 1.5rem; padding: 15px 20px; }
+    .sec-title { font-size: 1.8rem; }
+    .type-box { transform: skew(0); }
+}
